@@ -1,147 +1,199 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Siya Raslin | Portfolio</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: #0b1120; color: #e2e8f0; line-height: 1.65; padding: 2.5rem 1rem; }
-    .wrap { max-width: 840px; margin: 0 auto; }
-    header { background: #111827; border: 1px solid #1f2937; border-radius: 12px; padding: 2rem; margin-bottom: 1.5rem; }
-    h1 { font-size: 2.1rem; color: #38bdf8; }
-    .role { color: #cbd5e1; margin-top: 0.25rem; font-size: 1.05rem; }
-    .meta { color: #94a3b8; font-size: 0.9rem; margin-top: 0.6rem; }
-    .actions { margin-top: 1.1rem; display: flex; flex-wrap: wrap; gap: 0.75rem; }
-    .actions a { text-decoration: none; background: #1e293b; color: #7dd3fc; border: 1px solid #334155; padding: 0.45rem 0.9rem; border-radius: 8px; font-size: 0.9rem; }
-    .actions a:hover { background: #38bdf8; color: #0b1120; font-weight: 600; }
-    section { background: #111827; border: 1px solid #1f2937; border-radius: 12px; padding: 1.75rem; margin-bottom: 1.5rem; }
-    h2 { font-size: 1.2rem; color: #f8fafc; margin-bottom: 1rem; border-left: 3px solid #38bdf8; padding-left: 0.75rem; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
-    .card { background: #0b1120; border: 1px solid #1e293b; border-radius: 10px; padding: 1.1rem; display: flex; flex-direction: column; justify-content: space-between; }
-    .card h3 { color: #f1f5f9; font-size: 1.02rem; margin-bottom: 0.4rem; }
-    .card p { color: #94a3b8; font-size: 0.9rem; margin-bottom: 0.9rem; }
-    .card a { color: #38bdf8; text-decoration: none; font-size: 0.88rem; font-weight: 500; }
-    .card a:hover { text-decoration: underline; }
-    .item { margin-bottom: 1.15rem; }
-    .item:last-child { margin-bottom: 0; }
-    .item-title { font-weight: 600; color: #f1f5f9; }
-    .item-sub { color: #94a3b8; font-size: 0.9rem; margin-bottom: 0.35rem; }
-    ul { padding-left: 1.2rem; color: #cbd5e1; font-size: 0.95rem; }
-    .chips { display: flex; flex-wrap: wrap; gap: 0.45rem; }
-    .chip { background: #0b1120; color: #7dd3fc; border: 1px solid #1e293b; padding: 0.3rem 0.7rem; border-radius: 999px; font-size: 0.85rem; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Siya Raslin | Portfolio</title>
+<meta name="description" content="Siya Raslin — BCA student working in Data Science, Machine Learning and Development.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FBF6EF; --cream-2:#F5EBDD; --burgundy:#6E1423; --burgundy-2:#8A1E30;
+    --blush:#F3D9D7; --blush-2:#E8B4B8; --ink:#2B2118; --muted:#7A6A5E;
+    --card:#FFFFFF; --border:#EADBCB; --shadow:0 10px 30px rgba(110,20,35,.08); --radius:20px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.65}
+  nav{position:sticky;top:0;z-index:50;background:rgba(251,246,239,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+  .nav-inner{max-width:980px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+  .logo{font-family:'Fraunces',serif;font-weight:700;font-size:1.25rem;color:var(--burgundy)}
+  .logo span{color:var(--blush-2)}
+  .nav-links{display:flex;gap:22px;flex-wrap:wrap}
+  .nav-links a{color:var(--muted);text-decoration:none;font-size:.92rem;font-weight:500}
+  .nav-links a:hover{color:var(--burgundy)}
+  @media(max-width:640px){.nav-links{display:none}}
+  .wrap{max-width:980px;margin:0 auto;padding:0 20px 70px}
+  section{margin-top:56px}
+  .section-head{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+  .section-head .bar{width:5px;height:34px;border-radius:3px;background:var(--burgundy)}
+  .section-head h2{font-family:'Fraunces',serif;font-size:1.7rem;color:var(--burgundy)}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
+  .hero{margin-top:44px;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--burgundy) 0%,var(--burgundy-2) 55%,#A63A50 100%);color:#FFF7EC;border-radius:28px;padding:56px 44px;box-shadow:0 20px 45px rgba(110,20,35,.25)}
+  .hero::after{content:"";position:absolute;right:-70px;top:-70px;width:260px;height:260px;border-radius:50%;background:rgba(243,217,215,.18)}
+  .hero::before{content:"";position:absolute;right:60px;bottom:-110px;width:200px;height:200px;border-radius:50%;background:rgba(243,217,215,.12)}
+  .hero .tag{display:inline-block;background:rgba(255,247,236,.15);border:1px solid rgba(255,247,236,.35);padding:5px 14px;border-radius:999px;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:18px;position:relative;z-index:1}
+  .hero h1{font-family:'Fraunces',serif;font-size:clamp(2.4rem,6vw,3.6rem);line-height:1.1;position:relative;z-index:1}
+  .hero h1 em{color:var(--blush);font-style:italic}
+  .hero p{margin-top:16px;max-width:560px;color:#F7E3DC;font-size:1.05rem;position:relative;z-index:1}
+  .hero .meta{margin-top:14px;font-size:.92rem;color:var(--blush);position:relative;z-index:1}
+  .btn-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px;position:relative;z-index:1}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:999px;font-weight:600;font-size:.95rem;text-decoration:none;transition:transform .15s ease}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-light{background:#FFF7EC;color:var(--burgundy)}
+  .btn-outline{background:transparent;color:#FFF7EC;border:1.5px solid rgba(255,247,236,.6)}
+  .projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+  .project{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .15s ease,box-shadow .15s ease}
+  .project:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(110,20,35,.13)}
+  .project h3{font-family:'Fraunces',serif;font-size:1.2rem;margin-bottom:8px}
+  .project p{color:var(--muted);font-size:.95rem;flex:1}
+  .tech{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+  .tech span{background:var(--cream-2);color:var(--burgundy);border:1px solid var(--border);font-size:.75rem;font-weight:600;padding:4px 11px;border-radius:999px}
+  .project a{color:var(--burgundy);font-weight:700;text-decoration:none;font-size:.92rem}
+  .project a:hover{text-decoration:underline}
+  .entry{padding:20px 0;border-bottom:1px dashed var(--border)}
+  .entry:last-child{border-bottom:none;padding-bottom:0}
+  .entry:first-child{padding-top:0}
+  .entry h3{font-size:1.05rem}
+  .entry .where{color:var(--burgundy);font-weight:600;font-size:.92rem}
+  .entry ul{margin:10px 0 0 18px;color:var(--muted);font-size:.95rem}
+  .entry p{color:var(--muted);font-size:.95rem;margin-top:6px}
+  .skill-group{margin-bottom:22px}
+  .skill-group:last-child{margin-bottom:0}
+  .skill-group h3{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--burgundy);margin-bottom:12px}
+  .pills{display:flex;gap:9px;flex-wrap:wrap}
+  .pills span{background:var(--cream);border:1px solid var(--border);padding:7px 16px;border-radius:999px;font-size:.9rem;font-weight:500}
+  .pills span:hover{background:var(--blush);border-color:var(--blush-2)}
+  footer{margin-top:70px;text-align:center;padding:44px 20px;background:var(--cream-2);border-top:1px solid var(--border)}
+  footer .big{font-family:'Fraunces',serif;font-size:1.6rem;color:var(--burgundy);margin-bottom:8px}
+  footer p{color:var(--muted);font-size:.95rem}
+  footer .btn{margin-top:20px;background:var(--burgundy);color:#FFF7EC}
+  footer .small{margin-top:26px;font-size:.82rem;color:var(--muted)}
+</style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <h1>Siya Raslin</h1>
-      <p class="role">BCA Student | Data Science, Machine Learning &amp; Development</p>
-      <p class="meta">wayanad, kerala &bull; ziyaraslins@gmail.com &bull; +91 6282231909</p>
-      <div class="actions">
-        <a href="https://github.com/ziyaraslin-blip" target="_blank">GitHub</a>
-        <a href="https://www.linkedin.com/in/siya-raslin-823690385" target="_blank">LinkedIn</a>
-        <a href="mailto:ziyaraslins@gmail.com">Email Me</a>
+
+<nav>
+  <div class="nav-inner">
+    <div class="logo">Siya Raslin<span>.</span></div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <header class="hero">
+    <span class="tag">BCA Student · Class of 2027</span>
+    <h1>Hi, I'm <em>Siya Raslin</em></h1>
+    <p>I work with data and code — building machine learning models, cleaning messy datasets, and turning them into clear visual stories.</p>
+    <div class="meta">Wayanad, Kerala &nbsp;·&nbsp; Data Science · Machine Learning · Development</div>
+    <div class="btn-row">
+      <a class="btn btn-light" href="https://github.com/ziyaraslin-blip" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn btn-outline" href="https://www.linkedin.com/in/siya-raslin-823690385" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-outline" href="mailto:ziyaraslins@gmail.com">Email Me</a>
+    </div>
+  </header>
+
+  <section id="about">
+    <div class="section-head"><div class="bar"></div><h2>About Me</h2></div>
+    <div class="card">
+      <p>I'm a third-year BCA student at Noorul Islam Centre for Higher Education, graduating in 2027. During my Data Science &amp; ML internship in Kochi, I worked with real datasets — preprocessing them in Python, building and evaluating ML models, and presenting insights through data visualisation.</p>
+      <p style="margin-top:14px">I'm looking for opportunities where I can keep building with data and code, learn from experienced teams, and contribute from day one.</p>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="section-head"><div class="bar"></div><h2>Projects</h2></div>
+    <div class="projects">
+      <article class="project">
+        <h3>ML Internship Project</h3>
+        <p>Data Science &amp; ML internship work — data preprocessing, exploration, and model building on real-time Kaggle datasets.</p>
+        <div class="tech"><span>Python</span><span>Pandas</span><span>NumPy</span><span>Google Colab</span></div>
+        <a href="https://github.com/ziyaraslin-blip/Myinternship-project" target="_blank" rel="noopener">View Repository →</a>
+      </article>
+      <article class="project">
+        <h3>Python Workshop</h3>
+        <p>Code and exercises from a one-week Python programming workshop — core concepts, logic building, and problem solving.</p>
+        <div class="tech"><span>Python</span><span>Problem Solving</span></div>
+        <a href="https://github.com/ziyaraslin-blip/python-workshop" target="_blank" rel="noopener">View Repository →</a>
+      </article>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="section-head"><div class="bar"></div><h2>Experience &amp; Research</h2></div>
+    <div class="card">
+      <div class="entry">
+        <h3>Cyber Police Intern</h3>
+        <div class="where">Cyber Police Station, Kalpetta · Current</div>
+        <ul>
+          <li>Currently interning with the cyber police, learning how cybercrime awareness, online safety and digital fraud prevention work on the ground.</li>
+        </ul>
       </div>
-    </header>
-
-    <section>
-      <h2>Objective</h2>
-      <p style="color:#cbd5e1; font-size:0.95rem;">
-        To begin my career in a progressive organization where I can utilize my technical knowledge, enhance my skills, and contribute effectively to the growth and success of the organization while continuously learning new technologies.
-      </p>
-    </section>
-
-    <section>
-      <h2>GitHub Projects</h2>
-      <div class="grid">
-        <div class="card">
-          <div>
-            <h3>Myinternship-project</h3>
-            <p>Data Science &amp; ML internship project work involving data preprocessing, exploration, and model building in Python.</p>
-          </div>
-          <a href="https://github.com/ziyaraslin-blip/Myinternship-project" target="_blank">View Repository &rarr;</a>
-        </div>
-        <div class="card">
-          <div>
-            <h3>python-workshop</h3>
-            <p>Code and exercises from a 1-week Python programming workshop covering core Python concepts and problem solving.</p>
-          </div>
-          <a href="https://github.com/ziyaraslin-blip/python-workshop" target="_blank">View Repository &rarr;</a>
-        </div>
-        <div class="card">
-          <div>
-            <h3>RUNNING-GAME</h3>
-            <p>Interactive running game project showcasing programming logic, controls, and application flow.</p>
-          </div>
-          <a href="https://github.com/ziyaraslin-blip/RUNNING-GAME" target="_blank">View Repository &rarr;</a>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <h2>Experience &amp; Research</h2>
-      <div class="item">
-        <div class="item-title">Data Science &amp; ML Intern &mdash; Quest Innovative Solutions, Kochi (3 Weeks)</div>
+      <div class="entry">
+        <h3>Data Science &amp; ML Intern</h3>
+        <div class="where">Quest Innovative Solutions, Kochi · 3 Weeks</div>
         <ul>
           <li>Sourced and preprocessed real-time datasets from Kaggle using Python.</li>
           <li>Built and evaluated ML algorithms in Google Colab.</li>
-          <li>Developed data visualizations and wrote Python scripts for data cleaning and testing.</li>
+          <li>Developed data visualisations and wrote Python scripts for data cleaning and testing.</li>
         </ul>
       </div>
-      <div class="item">
-        <div class="item-title">Paper Presentation &mdash; ICETAI 2026</div>
-        <div class="item-sub">Multi-stage Deep Learning Framework for Real-Time Edge AI-Based Phytosanitary Monitoring in Tropical Plantation Crops</div>
+      <div class="entry">
+        <h3>Paper Presentation — ICETAI 2026</h3>
+        <p>Multi-stage Deep Learning Framework for Real-Time Edge AI-Based Phytosanitary Monitoring in Tropical Plantation Crops.</p>
       </div>
-    </section>
+      <div class="entry">
+        <h3>Vibe Coding Workshop 2026</h3>
+        <div class="where">StartupTN with Google for Developers · October 2026</div>
+        <p>Hands-on workshop on AI-assisted development at Noorul Islam Centre for Higher Education, Kumaracoil.</p>
+      </div>
+    </div>
+  </section>
 
-    <section>
-      <h2>Workshops &amp; Seminars</h2>
-      <div class="item">
-        <div class="item-title">Vibe Coding Workshop 2026</div>
-        <div class="item-sub">StartupTN in collaboration with Google for Developers &bull; 30 October 2026 &bull; Noorul Islam Centre for Higher Education, Kumaracoil &bull; Cert ID: VCW26-H339F</div>
+  <section>
+    <div class="section-head"><div class="bar"></div><h2>Education</h2></div>
+    <div class="card">
+      <div class="entry">
+        <h3>Bachelor of Computer Applications (BCA)</h3>
+        <div class="where">Noorul Islam Centre for Higher Education · Expected 2027</div>
       </div>
-      <div class="item">
-        <div class="item-title">Power Seminar: AVGC in India: Challenges, Opportunities, and Future Path</div>
-        <div class="item-sub">ICT Academy &bull; 15 September 2026 &bull; Cert No: P-213993</div>
-      </div>
-      <div class="item">
-        <div class="item-title">1-Week Python Programming Workshop</div>
-        <div class="item-sub">Hands-on Python programming and exercises</div>
-      </div>
-    </section>
+    </div>
+  </section>
 
-    <section>
-      <h2>Education</h2>
-      <div class="item">
-        <div class="item-title">BCA &mdash; Noorul Islam Center For Higher Education (Expected 2027)</div>
-        <div class="item-sub">CGPA: 6.15/10 &bull; Class XII (NSS HSS Kalpetta, 2024): 73% &bull; Class X (M.C.F Public School, 2022): 80%</div>
+  <section id="skills">
+    <div class="section-head"><div class="bar"></div><h2>Technical Skills</h2></div>
+    <div class="card">
+      <div class="skill-group">
+        <h3>Languages</h3>
+        <div class="pills"><span>Python</span><span>C</span><span>C++</span><span>Java</span><span>HTML</span><span>CSS</span></div>
       </div>
-    </section>
+      <div class="skill-group">
+        <h3>Data &amp; ML</h3>
+        <div class="pills"><span>Pandas</span><span>NumPy</span><span>Predictive Analytics</span><span>Data Visualisation</span><span>DBMS</span></div>
+      </div>
+      <div class="skill-group">
+        <h3>Tools</h3>
+        <div class="pills"><span>Google Colab</span><span>VS Code</span><span>GitHub</span><span>Basic Frontend Development</span></div>
+      </div>
+    </div>
+  </section>
 
-    <section>
-      <h2>Technical Skills</h2>
-      <div class="chips">
-        <span class="chip">Python</span>
-        <span class="chip">C</span>
-        <span class="chip">C++</span>
-        <span class="chip">Java</span>
-        <span class="chip">HTML</span>
-        <span class="chip">CSS</span>
-        <span class="chip">Pandas</span>
-        <span class="chip">NumPy</span>
-        <span class="chip">Predictive Analytics</span>
-        <span class="chip">Data Visualization</span>
-        <span class="chip">Basic Frontend Development</span>
-        <span class="chip">DBMS</span>
-        <span class="chip">Process Automation</span>
-        <span class="chip">Quality Testing</span>
-        <span class="chip">Google Colab</span>
-        <span class="chip">VS Code</span>
-        <span class="chip">GitHub</span>
-        <span class="chip">HackerRank</span>
-      </div>
-    </section>
-  </div>
+</div>
+
+<footer id="contact">
+  <div class="big">Let's connect</div>
+  <p>Open to internships, collaborations, and learning opportunities.</p>
+  <a class="btn" href="mailto:ziyaraslins@gmail.com">Email Me</a>
+  <div class="small">© 2026 Siya Raslin · Built with HTML &amp; CSS · Hosted on GitHub Pages</div>
+</footer>
+
 </body>
 </html>
